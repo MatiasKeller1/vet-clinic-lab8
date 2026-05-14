@@ -1,5 +1,7 @@
 class PetsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_pet, only: [:show, :edit, :update, :destroy]
+
 
   def index
     @pets = Pet.with_attached_photo.includes(:owner).order(:name)

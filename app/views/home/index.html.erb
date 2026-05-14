@@ -1,0 +1,21 @@
+<div class="row justify-content-center text-center">
+  <div class="col-lg-8">
+    <h1 class="display-3 mb-3">🐾 VetClinic</h1>
+    <p class="lead text-muted mb-4">
+      Veterinary clinic management. Track owners, pets, veterinarians,
+      appointments, and treatments — all in one place.
+    </p>
+
+    <% if user_signed_in? %>
+      <p class="mb-3">Welcome back, <strong><%= current_user.full_name %></strong>.</p>
+      <%= link_to "Go to dashboard", owners_path, class: "btn btn-primary btn-lg" %>
+    <% else %>
+      <div class="d-flex justify-content-center gap-2">
+        <%= link_to "Sign in", new_user_session_path,
+                    class: "btn btn-primary btn-lg" %>
+        <%= link_to "Sign up", new_user_registration_path,
+                    class: "btn btn-outline-primary btn-lg" %>
+      </div>
+    <% end %>
+  </div>
+</div>

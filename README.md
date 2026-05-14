@@ -95,3 +95,28 @@ alert was triggered** and the `<script>` tag was stripped from the
 rendered HTML by Action Text's built-in sanitizer. This confirms Action
 Text sanitizes user input safely and no additional sanitization layer is
 needed.
+
+## Authentication (Lab 8)
+
+The VetClinic now requires authentication. All resource pages (owners, pets,
+vets, appointments, treatments) redirect anonymous visitors to the sign-in
+page. The home page (`/`) remains public.
+
+### Seeded credentials
+
+Running `bin/rails db:seed` creates three test users — one per role.
+
+| Email                     | Password   | Role  |
+|---------------------------|------------|-------|
+| admin@vetclinic.test      | password   | admin |
+| vet@vetclinic.test        | password   | vet   |
+| owner@vetclinic.test      | password   | owner |
+
+### Notes
+
+- The `role` field is **not** assignable from the sign-up or edit-account
+  forms. New users sign up as `owner` (the default enum value, 0). Role
+  changes happen only through seeds or `bin/rails console`.
+- This lab implements authentication only. Authorization (restricting actions
+  per role) comes in Lab 9 with CanCanCan.
+- Sign-out uses `DELETE` (not `GET`) for CSRF protection.

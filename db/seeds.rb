@@ -26,6 +26,38 @@ Appointment.destroy_all
 Pet.destroy_all
 Vet.destroy_all
 Owner.destroy_all
+User.destroy_all
+
+puts "Creating users..."
+
+User.create!(
+  email:                 "admin@vetclinic.test",
+  password:              "password",
+  password_confirmation: "password",
+  first_name:            "Adriana",
+  last_name:             "Admin",
+  role:                  :admin
+)
+
+User.create!(
+  email:                 "vet@vetclinic.test",
+  password:              "password",
+  password_confirmation: "password",
+  first_name:            "Vincent",
+  last_name:             "Vetman",
+  role:                  :vet
+)
+
+User.create!(
+  email:                 "owner@vetclinic.test",
+  password:              "password",
+  password_confirmation: "password",
+  first_name:            "Olivia",
+  last_name:             "Ownerson",
+  role:                  :owner
+)
+
+puts "  ✓ Created #{User.count} users"
 
 puts "Creating owners..."
 
@@ -255,6 +287,7 @@ appt7.treatments.create!(
 puts ""
 puts "============================================"
 puts "Seed completed successfully:"
+puts "  Users:              #{User.count}"
 puts "  Owners:             #{Owner.count}"
 puts "  Pets:               #{Pet.count}"
 puts "    with photo:       #{Pet.joins(:photo_attachment).count}"

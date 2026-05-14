@@ -1,39 +1,55 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
   <div class="container">
-    <%= link_to root_path, class: "navbar-brand fw-bold fs-4" do %>
-      <i class="bi bi-heart-pulse-fill text-success me-1"></i> VetClinic
-    <% end %>
+    <%= link_to "🐾 VetClinic", root_path, class: "navbar-brand fw-bold" %>
 
     <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#mainNav"
-            aria-controls="mainNav" aria-expanded="false"
-            aria-label="Toggle navigation">
+            data-bs-toggle="collapse" data-bs-target="#navbarMain">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <%= link_to owners_path, class: "nav-link #{'active' if controller_name == 'owners'}" do %>
-            <i class="bi bi-people-fill me-1"></i> Owners
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= link_to pets_path, class: "nav-link #{'active' if controller_name == 'pets'}" do %>
-            <i class="bi bi-github me-1"></i> Pets
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= link_to vets_path, class: "nav-link #{'active' if controller_name == 'vets'}" do %>
-            <i class="bi bi-clipboard2-pulse-fill me-1"></i> Vets
-          <% end %>
-        </li>
-        <li class="nav-item">
-          <%= link_to appointments_path, class: "nav-link #{'active' if controller_name == 'appointments'}" do %>
-            <i class="bi bi-calendar-check-fill me-1"></i> Appointments
-          <% end %>
-        </li>
-      </ul>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <% if user_signed_in? %>
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <%= link_to "Owners", owners_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Pets", pets_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Vets", vets_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Appointments", appointments_path, class: "nav-link" %>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <%= link_to edit_user_registration_path,
+                        class: "nav-link d-flex align-items-center" do %>
+              <i class="bi bi-person-circle me-1"></i>
+              <%= current_user.full_name %>
+            <% end %>
+          </li>
+          <li class="nav-item">
+            <%= button_to "Sign out",
+                          destroy_user_session_path,
+                          method: :delete,
+                          class: "btn btn-outline-light btn-sm",
+                          form: { data: { turbo_confirm: "Sign out?" } } %>
+          </li>
+        </ul>
+      <% else %>
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item">
+            <%= link_to "Sign in", new_user_session_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Sign up", new_user_registration_path, class: "nav-link" %>
+          </li>
+        </ul>
+      <% end %>
     </div>
   </div>
 </nav>

@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  devise_for :users
+
   resources :owners
   resources :pets
   resources :vets
@@ -6,7 +8,8 @@ Rails.application.routes.draw do
   resources :appointments do
     resources :treatments, only: [:new, :create, :edit, :update, :destroy]
   end
+
   get "up" => "rails/health#show", as: :rails_health_check
 
-  root "owners#index"
+  root "home#index"
 end
